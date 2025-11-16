@@ -1,0 +1,13 @@
+[Unit]
+Description=Flask Gunicorn App
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/app
+EnvironmentFile=/opt/app/app.env
+ExecStart=/opt/app/venv/bin/gunicorn -b 0.0.0.0:5000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
